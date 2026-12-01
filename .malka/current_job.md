@@ -1,33 +1,34 @@
-# Approved Job Card (confirmed by the researcher, 2026-11-17)
+# Approved Job Card (confirmed by the researcher, 2026-12-01)
 
 Job Card
 JOB
-Rerun the lba_constrained_fixA recovery for N = 100 only, with basic trimming (no response or RT > 10 s; RT < 0.15 s) and no MAD cutoff
+Sample-size simulation: 90% HDI width of the Weber steps (log sv) in perception, action, and perception - action, at three sample sizes
 FOLDER
-simulation/lba_constrained_fixA_noMAD_recovery/ (new; clone of simulation/lba_constrained_fixA_recovery/)
+simulation/lba_constrained_fixA_sample_size_hdi/ (new)
 ROUTED READS
-- 02-analysis/smart_clone.md
-- parameter_recovery/context.md
-- parameter_recovery/template_summary.md
-- 04-simulations/references/how-to-build-a-recovery-pipeline.md
-- 04-simulations/references/how-to-read-recovery.md
+- 04-simulations/context.md
+- 04-simulations/template_main.R
+- 04-simulations/template_summary.md
+- visualization/plot-types/plot-posterior.md
+- visualization/standards/EXPORT_STANDARD.md
+- visualization/standards/COLOR_STANDARD.md
 CHECKS
-- Source job-folder
-- What changes in the clone
 - Which `models/` definition generates and which is fitted
 - Population location and scale per parameter (set in `main.R`)
 - `n_subjects`, `n_trials`, `n_sessions`
 - Sampler (Stan, brms, or other)
 - Logistic transform onto the unit interval, or none
-- Success criteria: correlation, bias, precision
+- Which parameters or effects
+- Effect vs bounded vs other
+- Single figure or composite
 SPECIFICATION
-- Source job-folder: simulation/lba_constrained_fixA_recovery/ (left untouched). Copy code/ and main.R; empty artifacts/ and output/.
-- Changes in the clone: n_subjects_set = 100 only; exclusions = (a) no response or RT > 10 s, (b) RT < 0.15 s; MAD step removed; legacy fit reuse switched off (legacy_run_dir = NULL) so the model is fitted fresh.
-- Generating model: lba_cellmeans; fitted model: lba_constrained_fixA (A fixed at 0.4, 17 free).
-- Population: unchanged from the source main.R (tracking v 1.5/2.1/2.7; non-tracking v 0.8, sv 1.0; tracking sv0 0.8, Weber strength 1; B 1.5/1.7; A 0.4; t0 0.30; SDs v 0.25, sv 0.15, B 0.20, A 0.25, t0 0.15; within-family cor 0.3).
-- Seed: unchanged (base_seed 20261106, scenario 1, replicate 1), so agents and raw data are identical to the source run.
+- Generating and fitted model: lba_constrained_fixA (self-recovery). No unit-interval transform.
+- Population: as simulation/lba_constrained_fixA_noMAD_T50_recovery/main.R (tracking v 1.5/2.1/2.7; non-tracking v 0.8, sv 1 fixed; tracking sv0 0.8; B 1.5/1.7; A 0.4 fixed; t0 0.30; SDs v 0.25, log sv 0.15, log B 0.20, log t0 0.15; within-family cor 0.3).
+- Conditions (between-subjects, independent groups): perception = Weber strength 1; action = Weber strength 0. Nothing else differs.
+- n_subjects per condition: 50, 100, 150. One dataset per condition x N (6 fits). Seed = 20261106 + 1e6 * condition index + 1e3 * N + 1.
 - n_trials 22/24/23/24/23/22 (valence 2/3/4/6/7/8), n_sessions 1.
-- Sampler: EMC2, 3 chains, blocks of 1000, R-hat < 1.1, ESS > 200 on mu and alpha, max 20 blocks; priors from models/lba_constrained_fixA/lba_constrained_fixA_emc2.R.
-- No unit-interval transform.
-- Recovery criteria: none; report without a verdict (as in the source).
-- After the fit: report population-level bias next to the MAD-trimmed run.
+- Exclusions: (a) no response or RT > 10 s, (b) RT < 0.15 s. No MAD.
+- Sampler: EMC2, 4 chains, blocked covariance, model priors; preburn 150; burn >= 1500 until max R-hat < 1.1; adapt 600 unique; sample >= 1500 until R-hat < 1.1 and ESS > 150 on mu and alpha; max 18 steps of 100 per stage. Unconverged fits are kept and flagged. 3 fits in parallel; resumable.
+- Quantities (population mu, log sv): steps 7-6, 8-7 (positive), 3-4, 2-3 (negative), and their mean; per condition and perception - action (draw-wise difference of independent posteriors).
+- HDI: 90% only. No reference line on the width figure.
+- Outputs: HDI-width figure (x = N, y = width, facet = quantity, colour = condition, points + lines, hollow = unconverged); interval figure (median + 90% HDI per quantity x N x condition, zero line, true value marked); CSV table; multi-page PDF; summary.md. No Word report.

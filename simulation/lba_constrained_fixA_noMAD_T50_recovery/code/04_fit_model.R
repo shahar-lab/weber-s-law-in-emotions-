@@ -1,12 +1,22 @@
 #### FIT MODEL ####
 # reads: artifacts/simulated_data_N*.rds
-# writes: artifacts/emc_fit_N*.RData (EMC2 autosave), fit_done_N*.rds (marker)
+# writes: artifacts/emc_fit_N*.RData (EMC2 autosave), fit_data_md5_N*.rds, fit_done_N*.rds (marker)
 # An N whose marker exists is never refitted. If only the autosave exists, fit() resumes from it.
 # An existing fit of the identical dataset (legacy_run_dir) is copied in once and resumed the same way.
+# Both are allowed only if the fit belongs to the current simulated data (MD5 of simulated_data_N*.rds);
+# after the data are regenerated, the old emc_fit, fit_data_md5 and fit_done files must be moved or deleted.
 
 for (N in n_subjects_set) {
   fit_file    <- artifact_path("emc_fit", N, "RData")
   marker_file <- artifact_path("fit_done", N)
+  md5_file    <- artifact_path("fit_data_md5", N)
+  data_md5    <- unname(tools::md5sum(artifact_path("simulated_data", N)))
+  fit_md5     <- if (file.exists(marker_file)) readRDS(marker_file)$data_md5 else
+                 if (file.exists(md5_file)) readRDS(md5_file) else NULL
+  if ((file.exists(marker_file) || file.exists(fit_file)) && !identical(fit_md5, data_md5)) {
+    stop(sprintf(paste("N = %d: the existing fit (%s) was not made from the current simulated data.",
+                       "Move or delete it, with fit_data_md5 and fit_done, to refit."), N, basename(fit_file)))
+  }
   if (file.exists(marker_file)) {
     message("N = ", N, ": fit_done marker exists, fit skipped")
     next
@@ -19,7 +29,8 @@ for (N in n_subjects_set) {
     if (file.exists(legacy_fit) && file.exists(legacy_res)) {
       file.copy(legacy_fit, fit_file)
       legacy <- readRDS(legacy_res)
-      saveRDS(list(N = N, minutes = legacy$minutes, draws = legacy$n_draws, reused_legacy_fit = TRUE), marker_file)
+      saveRDS(list(N = N, minutes = legacy$minutes, draws = legacy$n_draws, reused_legacy_fit = TRUE,
+                   data_md5 = data_md5), marker_file)
       message("N = ", N, ": legacy fit copied and marked done")
       next
     }
@@ -30,6 +41,7 @@ for (N in n_subjects_set) {
   emc <- if (file.exists(fit_file)) {
     fit_file
   } else {
+    saveRDS(data_md5, md5_file)
     make_emc(df, design_fit, type = "blocked", par_groups = par_groups_fitted(design_fit),
              prior_list = prior_fitted(design_fit), n_chains = n_chains, compress = compress_rt)
   }
@@ -57,5 +69,5 @@ for (N in n_subjects_set) {
 
   n_draws <- ncol(get_pars(emc, selection = "mu", merge_chains = TRUE, return_mcmc = FALSE))
   saveRDS(list(N = N, minutes = minutes, draws = n_draws, rhat_max = rhat_max, ess_min = ess_min,
-               converged = converged), marker_file)
+               converged = converged, data_md5 = data_md5), marker_file)
 }

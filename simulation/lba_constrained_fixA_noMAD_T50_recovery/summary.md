@@ -1,6 +1,6 @@
 # Recovery Notebook: lba_constrained_fixA self-recovery, 50 trials per valence group (EMC2 LBA, perception scenario, N = 30, exploratory)
 
-**Generative model:** `models/lba_cellmeans/` (cell-means LBA), with every agent constrained to the fitted model (see Section 2), so the data come from `lba_constrained_fixA` itself
+**Generative model:** `models/lba_constrained_fixA/` (the fitted model itself: agents are drawn from its own 17-parameter population; see Section 2)
 **Fitted model:** `models/lba_constrained_fixA/` (constrained non-tracking accumulator, A fixed at 0.4; 17 free parameters. Not the preregistered model)
 **Job-folder:** `simulation/lba_constrained_fixA_noMAD_T50_recovery/`
 **Cloned from:** `simulation/lba_constrained_fixA_noMAD_recovery/` (left untouched)
@@ -10,12 +10,12 @@
 
 ## 1. Design (set in `main.R`)
 
-* **What differs from the source study:** self-recovery (`self_consistent <- TRUE`); 50 trials per valence group instead of about 23; N = 30 instead of 100 (run budget of about 3 hours); 4 chains instead of 3; explicit burn-in and sampling minimums; a convergence gate in `code/04`. Population values, priors, exclusions and the fitted model are unchanged
+* **What differs from the source study:** self-recovery (agents drawn from `lba_constrained_fixA`'s own population); 50 trials per valence group instead of about 23; N = 30 instead of 100 (run budget of about 3 hours); 4 chains instead of 3; explicit burn-in and sampling minimums; a convergence gate in `code/04`. Population values, priors, exclusions and the fitted model are unchanged
 * **n_subjects:** N = 30 (new agents: the seed depends on N)
 * **n_trials:** 300 per participant (50 for each of valence 2, 3, 4, 6, 7, 8).
 * **n_sessions:** 1
-* **Population location (`mu_*`) of the generating model:** tracking v 1.5 / 2.1 / 2.7 (valence 6, 7, 8 on the emotional accumulator; 4, 3, 2 on the neutral accumulator); non-tracking v 0.8; non-tracking sv 1.0; tracking sv 0.8 at the lowest intensity with log sv rising by log(v_i / v_1) (Weber strength 1); B 1.5 (emotional) and 1.7 (neutral); A 0.4; t0 0.30 s
-* **Population scale (`sigma_*`):** SDs on the estimation scale: v 0.25, log sv 0.15, log B 0.20, log t0 0.15; within-family correlation 0.3 (v, sv, B), none across families. After the self-recovery step, A and the non-tracking sv have no between-agent spread, and the non-tracking v has SD 0.18 per direction (the mean of three cells)
+* **Population location (`mu_*`) of the generating model:** tracking v 1.5 / 2.1 / 2.7 (valence 6, 7, 8 on the emotional accumulator; 4, 3, 2 on the neutral accumulator); non-tracking v 0.8 (npos and nneg); tracking sv 0.8 at the lowest intensity with log sv rising by log(v_i / v_1) (Weber strength 1); B 1.5 (emotional) and 1.7 (neutral); t0 0.30 s. Fixed in the model, the same for every agent: A 0.4 and non-tracking sv 1.0
+* **Population scale (`sigma_*`):** SDs on the estimation scale: v 0.25 (all eight drifts, including npos and nneg), log sv 0.15, log B 0.20, log t0 0.15; within-family correlation 0.3 (v, sv, B), none across families
 * **Unit-interval transforms:** none (v on the real line; sv, B, A, t0 on the log scale; threshold b = A + B)
 * **Sampler:** EMC2 3.5.0, 4 chains (one core each), blocked covariance by parameter family. EMC2 runs each stage in steps of 100 iterations; all counts are per chain. Preburn: 150. Burn: at least 1500, then until max R-hat < 1.1 on mu and alpha. Adapt: until 600 unique particles (EMC2 default). Sample: at least 1500, then until R-hat < 1.1 and ESS > 150 on mu and alpha. Each stage stops after at most 18 steps (1800 iterations). Note: the source study's summary described "blocks of 1000, at most 20 blocks"; in EMC2, `max_tries` counts 100-iteration steps, so that study's sampling stopped at about 1900 iterations without converging
 * **Convergence gate:** if the sample criteria are not met, `code/04` stops with an error and writes no `fit_done` marker. Re-running `main.R` resumes the saved fit and extends sampling by up to 1800 iterations per chain. `allow_unconverged <- TRUE` lets the pipeline continue anyway
@@ -45,21 +45,22 @@
 
 ## 2. Generating true parameters
 
-* Agent parameters are drawn with EMC2 `make_random_effects()` from the population values above, with seed = 20261106 + 1e6 + 1e3 * 30 + 1.
-* Self-recovery step (`code/01`, `self_consistent <- TRUE`): after the draw, every agent gets A = log 0.4 and non-tracking log sv = 0 in every cell. Each agent's non-tracking v is set to the agent's mean of its three cells per direction (npos: neutral at valence 6, 7, 8; nneg: emotional at valence 2, 3, 4). That is the same mean `map_to_fitted()` uses as the true value, so the fitted-model truths and `sigma_fitted` are unchanged. `true_population$generating` describes the draw before this step
+* `population_lba_constrained_fixA()` (in `models/lba_constrained_fixA/lba_constrained_fixA.R`) turns the population values above into the 17 population means and the 17 x 17 covariance on the estimation scale. It checks that A and the non-tracking sv equal the design constants
+* `draw_participants_lba_constrained_fixA()` draws the agents from that multivariate normal with EMC2 `make_random_effects()`, seed = 20261106 + 1e6 + 1e3 * 30 + 1. No agent is changed after the draw, and `map_to_fitted()` is the identity, so the true values are the drawn values
+* Change on 2026-12-01: this replaces the earlier generator (agents drawn from `lba_cellmeans`, then forced into this model's form by `self_consistent`). The same seed now gives different agents, and npos/nneg now have SD 0.25 instead of 0.18. Results from before this date came from the earlier generator
 * Artifacts: `true_population_N030.rds`, `true_parameters_N030.rds`, `rng_state_N030.rds`
 * Output: `02_true_parameters_dots_N030` (dot histograms of the true agent values with the population density)
 
 ## 3. Generating data
 
-* Generating definition loaded from `models/lba_cellmeans/`. Because of the self-recovery step, the data follow `lba_constrained_fixA` exactly.
+* Generating definition: `generate_lba_constrained_fixA()` in `models/lba_constrained_fixA/lba_constrained_fixA.R`.
 * Artifacts: `simulated_data_N030.rds` (+ `.csv` copy), `exclusion_counts_N030.rds`
 
 ## 4. Recovering parameters
 
 * Fitting definition: `models/lba_constrained_fixA/lba_constrained_fixA_emc2.R` (EMC2 design, blocked covariance, priors)
-* Fitted fresh; no earlier fit is reused
-* Artifacts: `emc_fit_N030.RData`, `fit_done_N030.rds` (includes max R-hat, min ESS, converged), `draws_pop_N030.rds`, `draws_sbj_N030.rds`, `chains_mu_N030.rds`, `convergence_N030.rds`, `recovered_parameters_N030.rds`, `recovery_table_N030.rds`
+* Fitted fresh; no earlier fit is reused. `code/04` stores the MD5 of `simulated_data_N030.rds` with the fit and stops if an existing fit or `fit_done` marker belongs to different data
+* Artifacts: `emc_fit_N030.RData`, `fit_data_md5_N030.rds`, `fit_done_N030.rds` (includes max R-hat, min ESS, converged), `draws_pop_N030.rds`, `draws_sbj_N030.rds`, `chains_mu_N030.rds`, `convergence_N030.rds`, `recovered_parameters_N030.rds`, `recovery_table_N030.rds`
 
 ## 5. Findings / Summary
 

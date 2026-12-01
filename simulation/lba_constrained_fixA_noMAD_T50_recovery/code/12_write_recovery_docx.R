@@ -12,8 +12,8 @@ stop_rule    <- stop_criteria$sample
 hdi_percent  <- round(hdi_width * 100)
 trial_text   <- paste(names(n_trials), n_trials, sep = ": ", collapse = ", ")
 population_table <- data.frame(
-  Quantity = c("Tracking drift rate v, intensity 1-3", "Non-tracking drift rate v", "Non-tracking sv", "Tracking sv at intensity 1",
-               "Weber strength", "Threshold distance B (emotional, neutral)", "Start-point A", "Non-decision time t0",
+  Quantity = c("Tracking drift rate v, intensity 1-3", "Non-tracking drift rate v", "Non-tracking sv (fixed)", "Tracking sv at intensity 1",
+               "Weber strength", "Threshold distance B (emotional, neutral)", "Start-point A (fixed)", "Non-decision time t0",
                "Between-participant SD (estimation scale)", "Within-family correlation (v, sv, B)"),
   Value = c(paste(gen$v_track, collapse = ", "), gen$v_other, gen$sv_other, gen$sv0_track, gen$weber_strength,
             paste(gen$B_emo, gen$B_neu, sep = ", "), gen$A, gen$t0,
@@ -24,7 +24,8 @@ doc <- read_docx() |>
   body_add_par("Design", style = "heading 2") |>
   body_add_par(sprintf(paste("Data were generated from %s and fitted with %s. Sample sizes: N = %s participants, %d session(s);",
                              "trials per valence group %s (%d per participant). No unit-interval transform is used in this model:",
-                             "v is on the real line and sv, B, A, t0 are drawn and estimated on the log scale."),
+                             "v is on the real line and sv, B, t0 are drawn and estimated on the log scale; A and the",
+                             "non-tracking sv are fixed constants."),
                        generative_model, fitted_model, paste(n_subjects_set, collapse = " and "), n_sessions,
                        trial_text, sum(n_trials)), style = "Normal") |>
   body_add_flextable(make_ft(population_table)) |>
@@ -89,7 +90,7 @@ md <- c(
   "## Design", "",
   sprintf(paste("Data were generated from %s%s and fitted with %s. N = %s participants, %d session(s);",
                 "trials per valence group %s (%d per participant)."),
-          generative_model, if (isTRUE(self_consistent)) " (agents constrained to the fitted model: self-recovery)" else "",
+          generative_model, if (generative_model == fitted_model) " (agents drawn from the fitted model's own population: self-recovery)" else "",
           fitted_model, paste(n_subjects_set, collapse = " and "), n_sessions, trial_text, sum(n_trials)), "",
   md_table(population_table),
   sprintf(paste("Estimation: EMC2 %s, %d chains, blocked covariance by parameter family. Burn-in at least %d iterations;",

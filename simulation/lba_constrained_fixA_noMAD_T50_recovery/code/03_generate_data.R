@@ -2,7 +2,7 @@
 # reads: artifacts/true_parameters_N*.rds, rng_state_N*.rds
 # writes: artifacts/simulated_data_N*.rds (+ .csv copy), exclusion_counts_N*.rds
 # The saved RNG state is restored (not re-seeded) so that make_data() inside the generator continues the
-# stream that drew the agents. The agents match the other studies; the trials do not (80 per valence group here).
+# stream that drew the agents. The generator is the generating model's generate_<model>() (main.R).
 
 for (N in n_subjects_set) {
   true_parameters <- readRDS(artifact_path("true_parameters", N))

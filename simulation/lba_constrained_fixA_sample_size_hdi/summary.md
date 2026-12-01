@@ -24,7 +24,7 @@ How narrow is the 90% HDI of the Weber step at the population level, and of the 
 * **Exclusions:** no response or RT > 10 s; RT < 0.15 s. No MAD cutoff.
 * **Sampler:** EMC2 3.5.0, 4 chains per fit, blocked covariance by family, priors from `lba_constrained_fixA_emc2.R` (v ~ N(1, 1), log sv ~ N(0, 0.3), log B ~ N(log 1.2, 0.5), log t0 ~ N(log 0.3, 0.4)). Preburn 150; burn at least 1500 then until max R-hat < 1.1; adapt to 600 unique particles; sample at least 1500 then until R-hat < 1.1 and ESS > 150 on mu and alpha; each stage at most 1800 iterations per chain.
 * **Unconverged fits** are kept and flagged (hollow points in Figure 1; `converged` column in the table). To extend one, delete its `fit_done_<job>.rds` and rerun `main.R`; the fit resumes from its autosave.
-* **Parallel:** `n_workers` = 3 fits at once (12 cores); largest N first. Worker progress: `artifacts/03_worker_log.txt`.
+* **Parallel:** `n_workers` = 2 fits at once (8 cores), because another long fit was running when this study started; 3 is fine on a free machine. Largest N first. Worker progress: `artifacts/03_worker_log.txt`.
 * **Rerunning:** true parameters, data and finished fits are not redrawn or refitted if their files exist. To start over, empty `artifacts/`.
 * **HDI:** 90%, highest-density continuous interval (`ggdist::median_hdci`) on all posterior draws.
 * **True value** of each step is the generating population value (from `true_population_<job>.rds`), not the mean of the drawn agents.

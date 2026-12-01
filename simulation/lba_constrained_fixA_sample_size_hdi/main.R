@@ -83,7 +83,7 @@ source(file.path(code_dir, "02_generate_data.R"))
 # Finished fits are skipped on a rerun; an interrupted fit resumes from its autosave.
 
 n_chains      <- 4
-n_workers     <- 3        # fits run in parallel, each on n_chains cores (lower to 2 while another long fit is running)
+n_workers     <- 2        # fits run in parallel, each on n_chains cores (3 when no other long fit is running)
 compress_rt   <- FALSE
 step_size     <- 100
 max_tries     <- 18       # at most 1800 iterations per stage

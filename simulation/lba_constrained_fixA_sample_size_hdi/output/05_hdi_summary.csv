@@ -1,0 +1,46 @@
+condition,N,quantity,true,median,hdi_lower,hdi_upper,hdi_width,covers_true,excludes_zero,converged,n_draws
+Perception,50,Positive: 7 - 6,0.336,0.401,0.298,0.503,0.205,TRUE,TRUE,TRUE,6000
+Perception,50,Positive: 8 - 7,0.251,0.202,0.1,0.306,0.206,TRUE,TRUE,TRUE,6000
+Perception,50,Negative: 3 - 4,0.336,0.351,0.253,0.447,0.194,TRUE,TRUE,TRUE,6000
+Perception,50,Negative: 2 - 3,0.251,0.257,0.163,0.343,0.18,TRUE,TRUE,TRUE,6000
+Perception,50,Mean of the four steps,0.294,0.303,0.265,0.341,0.076,TRUE,TRUE,TRUE,6000
+Perception,100,Positive: 7 - 6,0.336,0.303,0.265,0.37,0.105,TRUE,TRUE,FALSE,6296
+Perception,100,Positive: 8 - 7,0.251,0.301,0.222,0.341,0.119,TRUE,TRUE,FALSE,6296
+Perception,100,Negative: 3 - 4,0.336,0.344,0.294,0.412,0.118,TRUE,TRUE,FALSE,6296
+Perception,100,Negative: 2 - 3,0.251,0.21,0.164,0.256,0.092,TRUE,TRUE,FALSE,6296
+Perception,100,Mean of the four steps,0.294,0.295,0.266,0.316,0.049,TRUE,TRUE,FALSE,6296
+Perception,150,Positive: 7 - 6,0.336,0.372,0.308,0.434,0.126,TRUE,TRUE,TRUE,6000
+Perception,150,Positive: 8 - 7,0.251,0.279,0.213,0.343,0.13,TRUE,TRUE,TRUE,6000
+Perception,150,Negative: 3 - 4,0.336,0.393,0.329,0.455,0.126,TRUE,TRUE,TRUE,6000
+Perception,150,Negative: 2 - 3,0.251,0.249,0.191,0.307,0.116,TRUE,TRUE,TRUE,6000
+Perception,150,Mean of the four steps,0.294,0.323,0.301,0.349,0.048,FALSE,TRUE,TRUE,6000
+Action,50,Positive: 7 - 6,0,-0.036,-0.091,0.059,0.151,TRUE,FALSE,FALSE,7200
+Action,50,Positive: 8 - 7,0,-0.033,-0.109,0.011,0.12,TRUE,FALSE,FALSE,7200
+Action,50,Negative: 3 - 4,0,-0.042,-0.058,0.09,0.148,TRUE,FALSE,FALSE,7200
+Action,50,Negative: 2 - 3,0,0.023,-0.018,0.111,0.129,TRUE,FALSE,FALSE,7200
+Action,50,Mean of the four steps,0,-0.009,-0.034,0.012,0.046,TRUE,FALSE,FALSE,7200
+Action,100,Positive: 7 - 6,0,0.051,-0.016,0.118,0.134,TRUE,FALSE,TRUE,6000
+Action,100,Positive: 8 - 7,0,0.017,-0.05,0.075,0.125,TRUE,FALSE,TRUE,6000
+Action,100,Negative: 3 - 4,0,0.057,-0.015,0.123,0.137,TRUE,FALSE,TRUE,6000
+Action,100,Negative: 2 - 3,0,-0.003,-0.072,0.064,0.136,TRUE,FALSE,TRUE,6000
+Action,100,Mean of the four steps,0,0.031,0.006,0.054,0.048,FALSE,TRUE,TRUE,6000
+Action,150,Positive: 7 - 6,0,0.015,-0.042,0.072,0.114,TRUE,FALSE,TRUE,6000
+Action,150,Positive: 8 - 7,0,-0.034,-0.087,0.015,0.101,TRUE,FALSE,TRUE,6000
+Action,150,Negative: 3 - 4,0,-0.031,-0.094,0.023,0.117,TRUE,FALSE,TRUE,6000
+Action,150,Negative: 2 - 3,0,0.013,-0.037,0.065,0.102,TRUE,FALSE,TRUE,6000
+Action,150,Mean of the four steps,0,-0.009,-0.028,0.01,0.038,TRUE,FALSE,TRUE,6000
+Perception - Action,50,Positive: 7 - 6,0.336,0.435,0.307,0.561,0.254,TRUE,TRUE,FALSE,6000
+Perception - Action,50,Positive: 8 - 7,0.251,0.24,0.116,0.348,0.232,TRUE,TRUE,FALSE,6000
+Perception - Action,50,Negative: 3 - 4,0.336,0.368,0.196,0.475,0.279,TRUE,TRUE,FALSE,6000
+Perception - Action,50,Negative: 2 - 3,0.251,0.224,0.086,0.328,0.243,TRUE,TRUE,FALSE,6000
+Perception - Action,50,Mean of the four steps,0.294,0.312,0.268,0.356,0.089,TRUE,TRUE,FALSE,6000
+Perception - Action,100,Positive: 7 - 6,0.336,0.255,0.17,0.343,0.173,TRUE,TRUE,FALSE,6000
+Perception - Action,100,Positive: 8 - 7,0.251,0.28,0.185,0.367,0.182,TRUE,TRUE,FALSE,6000
+Perception - Action,100,Negative: 3 - 4,0.336,0.291,0.204,0.382,0.178,TRUE,TRUE,FALSE,6000
+Perception - Action,100,Negative: 2 - 3,0.251,0.214,0.133,0.296,0.163,TRUE,TRUE,FALSE,6000
+Perception - Action,100,Mean of the four steps,0.294,0.26,0.225,0.294,0.069,TRUE,TRUE,FALSE,6000
+Perception - Action,150,Positive: 7 - 6,0.336,0.356,0.274,0.443,0.169,TRUE,TRUE,TRUE,6000
+Perception - Action,150,Positive: 8 - 7,0.251,0.312,0.227,0.392,0.165,TRUE,TRUE,TRUE,6000
+Perception - Action,150,Negative: 3 - 4,0.336,0.425,0.339,0.509,0.17,FALSE,TRUE,TRUE,6000
+Perception - Action,150,Negative: 2 - 3,0.251,0.237,0.163,0.316,0.153,TRUE,TRUE,TRUE,6000
+Perception - Action,150,Mean of the four steps,0.294,0.332,0.303,0.364,0.062,FALSE,TRUE,TRUE,6000

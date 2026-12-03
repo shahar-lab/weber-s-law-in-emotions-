@@ -4,8 +4,10 @@
 # One panel per quantity; one line per condition. A hollow point marks a fit (or, for perception - action,
 # either of its two fits) that did not reach the convergence criteria.
 
+# The four single steps only; the mean of the four steps is left out of this figure
 hdi_summary <- readRDS(file.path(artifacts_dir, "hdi_summary.rds")) |>
-  mutate(fit_status = factor(if_else(converged, "Converged", "Not converged"), levels = c("Converged", "Not converged")))
+  filter(quantity != mean_step_label) |>
+  mutate(quantity = fct_drop(quantity),fit_status = factor(if_else(converged, "Converged", "Not converged"), levels = c("Converged", "Not converged")))
 
 p <- ggplot(hdi_summary, aes(x = N, y = hdi_width, colour = condition)) +
   geom_line(aes(group = condition), linewidth = 0.6, alpha = 0.7) +
@@ -15,7 +17,7 @@ p <- ggplot(hdi_summary, aes(x = N, y = hdi_width, colour = condition)) +
                      guide = guide_legend(override.aes = list(colour = "grey30"))) +
   scale_x_continuous(breaks = n_subjects_set) +
   expand_limits(y = 0) +
-  facet_wrap(~ quantity, ncol = 3, axes = "all") +
+  facet_wrap(~ quantity, ncol = 2, axes = "all") +
   theme_minimal(base_size = 13) +
   theme(panel.grid  = element_blank(),
         axis.line   = element_line(colour = "grey30"),

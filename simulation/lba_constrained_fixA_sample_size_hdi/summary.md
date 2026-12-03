@@ -40,7 +40,8 @@ How narrow is the 90% HDI of the Weber step at the population level, and of the 
 | `05_summarise_hdi.R` | `all_step_draws`, `hdi_summary`, `fit_summary`; `output/05_hdi_summary.csv`, `05_fit_convergence.csv` |
 | `06_plot_hdi_width.R` | `output/06_hdi_width_by_sample_size.{pdf,png}` |
 | `07_plot_intervals.R` | `output/07_intervals_by_sample_size.{pdf,png}` |
-| `08_compile_pdf.R` | `output/08_sample_size_figures.pdf` |
+| `08_plot_posterior_densities.R` | `output/08_posterior_densities_by_sample_size.{pdf,png}` (full posterior per condition x quantity x N) |
+| `09_compile_pdf.R` | `output/09_sample_size_figures.pdf` |
 
 `<job>` is `perception_N050`, `action_N150`, etc.
 

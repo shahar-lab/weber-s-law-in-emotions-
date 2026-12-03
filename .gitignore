@@ -1,0 +1,3 @@
+# Files over GitHub's 100 MB limit (kept locally, not tracked)
+simulation/lba_constrained_fixA_sample_size_hdi/artifacts/emc_fit_action_N150.RData
+simulation/lba_constrained_fixA_sample_size_hdi/artifacts/emc_fit_perception_N150.RData

@@ -120,4 +120,5 @@ condition_colors <- c("Perception" = "#0072B2", "Action" = "#E69F00", "Perceptio
 
 source(file.path(code_dir, "06_plot_hdi_width.R"))
 source(file.path(code_dir, "07_plot_intervals.R"))
-source(file.path(code_dir, "08_compile_pdf.R"))
+source(file.path(code_dir, "08_plot_posterior_densities.R"))
+source(file.path(code_dir, "09_compile_pdf.R"))

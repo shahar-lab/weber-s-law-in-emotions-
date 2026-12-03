@@ -1,0 +1,7 @@
+job_id,minutes,rhat_max,ess_min,converged
+perception_N050,151.141,1.099,454,TRUE
+perception_N100,292.885,2.515,182.1,FALSE
+perception_N150,578.1,1.084,551.1,TRUE
+action_N050,157.692,23.671,20,FALSE
+action_N100,374.146,1.019,609.5,TRUE
+action_N150,482.17,1.03,536.7,TRUE
